@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDA Terminal Prototype</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            pda: {
+              bg: '#070A0F',
+              panel: '#0B1020',
+              panel2: '#0A0F1A',
+              line: '#172033',
+              ink: '#C7D2FE',
+              ink2: '#93A4C7',
+              cyan: '#2DD4BF',
+              blue: '#60A5FA',
+              amber: '#FBBF24',
+              red: '#FB7185',
+              green: '#34D399'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    .gridlines {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .thin-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: 999px; }
+    .thin-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+    .kbd { font-family: 'JetBrains Mono'; font-size: 12px; padding: 2px 6px; border: 1px solid rgba(255,255,255,0.15); border-bottom-width: 2px; border-radius: 8px; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
+  </style>
+</head>
+
+<body class="bg-pda-bg text-white font-sans">
+  <div class="min-h-screen gridlines pb-14">
+    <header class="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-black/20 bg-black/30 border-b border-white/10">
+      <div class="mx-auto max-w-[1400px] px-4 py-3 flex items-center gap-3">
+        <div class="flex items-center gap-2">
+          <div class="h-9 w-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center font-mono text-sm">PDA</div>
+          <div>
+            <div class="text-sm font-semibold leading-tight">PrimeDrive Terminal</div>
+            <div class="text-[11px] text-white/50 font-mono leading-tight">WAR ROOM • RISK</div>
+          </div>
+        </div>
+
+        <div class="flex-1 px-4">
+          <button onclick="openPalette()" class="w-full flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/7">
+            <span class="text-white/50 font-mono text-xs">Command</span>
+            <span class="text-white/30 font-mono text-xs">type</span>
+            <span class="text-white/30 font-mono text-xs">ARB &lt;GO&gt;</span>
+            <span class="ml-auto text-white/35 flex items-center gap-2">
+              <span class="kbd">Ctrl</span><span class="kbd">K</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-2 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-white/45 font-mono">DATA</div>
+            <div class="text-xs font-mono text-white/85">Fresh • 2m</div>
+          </div>
+          <div class="px-3 py-2 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-white/45 font-mono">RISK MODE</div>
+            <div class="text-xs font-mono text-pda-amber">NEUTRAL</div>
+          </div>
+          <div class="px-3 py-2 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-[10px] text-white/45 font-mono">CLOCK</div>
+            <div id="clock" class="text-xs font-mono text-white/85">—</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-[1400px] px-4 py-4 grid grid-cols-12 gap-4">
+      <aside class="col-span-12 md:col-span-2">
+        <div class="rounded-2xl bg-pda-panel/70 border border-white/10 p-3">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] text-white/50 font-mono">FUNCTIONS</div>
+            <div class="text-[10px] text-white/35 font-mono">F1–F9</div>
+          </div>
+          <div class="mt-3 space-y-2"><a href="index.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border hover:bg-white/5 border-white/5 text-white/75">
+          <span class="font-mono text-xs tracking-wide">HOME</span>
+          <span class="font-mono text-[10px] text-white/35"></span>
+        </a>
+<a href="arb.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border hover:bg-white/5 border-white/5 text-white/75">
+          <span class="font-mono text-xs tracking-wide">SCAN</span>
+          <span class="font-mono text-[10px] text-white/35"></span>
+        </a>
+<a href="risk.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border bg-white/7 border-white/10 text-white">
+          <span class="font-mono text-xs tracking-wide">RISK</span>
+          <span class="font-mono text-[10px] text-white/35">●</span>
+        </a>
+<a href="creative.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border hover:bg-white/5 border-white/5 text-white/75">
+          <span class="font-mono text-xs tracking-wide">CREA</span>
+          <span class="font-mono text-[10px] text-white/35"></span>
+        </a>
+<a href="exec.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border hover:bg-white/5 border-white/5 text-white/75">
+          <span class="font-mono text-xs tracking-wide">EXEC</span>
+          <span class="font-mono text-[10px] text-white/35"></span>
+        </a></div>
+
+          <div class="mt-4 pt-4 border-t border-white/10">
+            <div class="text-[11px] text-white/50 font-mono">SCOPE</div>
+            <div class="mt-2 text-xs text-white/75 font-mono">
+              Platforms: Meta • TikTok • Google<br/>
+              Portfolio: 42 cells<br/>
+              Spend (24h): <span class="text-pda-blue">$52,400</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="col-span-12 md:col-span-8"><div class="rounded-2xl bg-pda-panel/70 border border-white/10 p-4">
+  <div class="flex items-center justify-between">
+    <div>
+      <div class="text-[11px] text-white/50 font-mono">RISK DESK</div>
+      <div class="text-lg font-semibold mt-1">Exposure • Stops • Data Truth</div>
+      <div class="text-xs text-white/60 mt-1">Circuit breakers prevent “5 minutes = thousands burned”.</div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-[11px] hover:bg-white/7">Risk-Off</button>
+      <button class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-[11px] hover:bg-white/7">Arm Kill</button>
+    </div>
+  </div>
+
+  <div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+      <div class="font-mono text-xs text-white/60">DATA HEALTH</div>
+      <div class="mt-2 text-sm font-mono text-pda-red">DEGRADED</div>
+      <div class="mt-3 text-xs text-white/65">Postback lag ↑, attribution drift suspected. Auto-exec disabled for profit actions; only safety actions allowed.</div>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+      <div class="font-mono text-xs text-white/60">BURN-RATE LIMITS</div>
+      <div class="mt-2 text-sm font-mono text-white/85">Armed</div>
+      <div class="mt-3 text-xs text-white/65">Max loss/15m: <span class="text-pda-amber">$800</span> • Max accel/60s: <span class="text-pda-amber">$120</span></div>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+      <div class="font-mono text-xs text-white/60">CONCENTRATION</div>
+      <div class="mt-2 text-sm font-mono text-white/85">Top cell 18%</div>
+      <div class="mt-3 text-xs text-white/65">Cap: 25% • Auto downshift if breached.</div>
+    </div>
+
+    <div class="rounded-2xl border border-white/10 bg-black/30 p-4 lg:col-span-2">
+      <div class="flex items-center justify-between">
+        <div class="font-mono text-xs text-white/60">INCIDENT BLOTTER</div>
+        <div class="font-mono text-xs text-white/45">last 24h</div>
+      </div>
+      <div class="mt-3 space-y-2 text-xs font-mono text-white/75">
+        <div class="flex justify-between"><span>Meta • Offer-19</span><span class="text-pda-red">postback lag spike</span></div>
+        <div class="flex justify-between"><span>TikTok • Cell-07</span><span class="text-pda-amber">fatigue velocity ↑</span></div>
+        <div class="flex justify-between"><span>Google • Cell-03</span><span class="text-white/65">landing latency ↑</span></div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+      <div class="font-mono text-xs text-white/60">ROLLBACK READY</div>
+      <div class="mt-2 text-sm font-mono text-white/85">Yes</div>
+      <div class="mt-3 text-xs text-white/65">All queued actions require rollback payload + TTL.</div>
+    </div>
+  </div>
+</div>
+</main>
+
+      <aside class="col-span-12 md:col-span-2">
+        <div class="rounded-2xl bg-pda-panel/70 border border-white/10 p-3 thin-scroll max-h-[calc(100vh-112px)] overflow-auto">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] text-white/50 font-mono">ALERTS</div>
+            <div class="text-[10px] text-white/35 font-mono">LIVE</div>
+          </div>
+
+          <div class="mt-3 space-y-2">
+            <div class="rounded-xl border border-pda-red/30 bg-pda-red/10 p-3">
+              <div class="flex items-center justify-between">
+                <div class="font-mono text-xs text-pda-red">INCIDENT</div>
+                <div class="font-mono text-[10px] text-white/50">2m</div>
+              </div>
+              <div class="mt-1 text-xs text-white/85">Postback lag spike (Meta • Offer-19)</div>
+              <div class="mt-2 flex gap-2">
+                <a href="exec.html" class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono hover:bg-white/7">Review</a>
+                <button class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono hover:bg-white/7">Ack</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-pda-amber/30 bg-pda-amber/10 p-3">
+              <div class="flex items-center justify-between">
+                <div class="font-mono text-xs text-pda-amber">WARNING</div>
+                <div class="font-mono text-[10px] text-white/50">6m</div>
+              </div>
+              <div class="mt-1 text-xs text-white/85">Creative fatigue velocity ↑ (TikTok • Cell-07)</div>
+              <div class="mt-2 flex gap-2">
+                <a href="creative.html" class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono hover:bg-white/7">Queue</a>
+                <button class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono hover:bg-white/7">Snooze</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-pda-cyan/30 bg-pda-cyan/10 p-3">
+              <div class="flex items-center justify-between">
+                <div class="font-mono text-xs text-pda-cyan">OPPORTUNITY</div>
+                <div class="font-mono text-[10px] text-white/50">12m</div>
+              </div>
+              <div class="mt-1 text-xs text-white/85">Geo CPM spread detected (DE → US) • est +$1.1k/day</div>
+              <div class="mt-2 flex gap-2">
+                <a href="arb.html" class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono hover:bg-white/7">Open</a>
+                <a href="exec.html" class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono hover:bg-white/7">Act</a>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+              <div class="flex items-center justify-between">
+                <div class="font-mono text-xs text-white/60">INFO</div>
+                <div class="font-mono text-[10px] text-white/50">27m</div>
+              </div>
+              <div class="mt-1 text-xs text-white/75">Meta learning reset on 3 adsets (budget jumps)</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="fixed bottom-0 left-0 right-0 z-30 border-t border-white/10 bg-black/40 backdrop-blur">
+      <div class="mx-auto max-w-[1400px] px-4 py-2 flex items-center gap-3">
+        <div class="font-mono text-[11px] text-white/60">EXECUTION:</div>
+        <div class="font-mono text-[11px] text-white/80">Queue 6 • Pending 3 • Dispatched 2 • Failed 1</div>
+        <div class="ml-auto flex items-center gap-2">
+          <button class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-[11px] hover:bg-white/7">Kill Switch</button>
+          <a href="exec.html" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-[11px] hover:bg-white/7">Open EXEC</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="palette" class="hidden fixed inset-0 z-50">
+      <div class="absolute inset-0 bg-black/70" onclick="closePalette()"></div>
+      <div class="relative mx-auto mt-28 w-[92%] max-w-xl rounded-3xl border border-white/10 bg-pda-panel shadow-2xl">
+        <div class="p-4">
+          <div class="flex items-center justify-between">
+            <div class="font-mono text-xs text-white/60">COMMAND</div>
+            <div class="font-mono text-xs text-white/40">Enter • Esc</div>
+          </div>
+          <input id="paletteInput" onkeydown="if(event.key==='Enter') goCommand()" class="mt-3 w-full rounded-2xl bg-black/30 border border-white/10 px-4 py-3 font-mono text-sm outline-none focus:ring-2 focus:ring-pda-blue/40" placeholder="Type: HOME, ARB <GO>, RISK <GO>, EXEC <GO>, CREA <GO>"/>
+          <div id="paletteHint" class="mt-3 text-xs text-white/55 font-mono">Try: ARB &lt;GO&gt; • RISK &lt;GO&gt; • EXEC &lt;GO&gt; • CREA &lt;GO&gt;</div>
+        </div>
+      </div>
+    </div>
+
+    
+<script>
+  const routes = {
+    'HOME': 'index.html',
+    'SCAN': 'arb.html',
+    'ARB': 'arb.html',
+    'RISK': 'risk.html',
+    'EXEC': 'exec.html',
+    'CREA': 'creative.html',
+    'CREATIVE': 'creative.html',
+    'PORT': 'index.html'
+  };
+
+  function nowStr() {
+    const d = new Date();
+    return d.toLocaleString(undefined, { weekday:'short', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  }
+  function setClock() {
+    const el = document.getElementById('clock');
+    if (el) el.textContent = nowStr();
+  }
+  setInterval(setClock, 1000);
+  window.addEventListener('DOMContentLoaded', () => setClock());
+
+  function openPalette() {
+    const modal = document.getElementById('palette');
+    const input = document.getElementById('paletteInput');
+    modal.classList.remove('hidden');
+    document.getElementById('paletteHint').textContent = 'Try: ARB <GO> • RISK <GO> • EXEC <GO> • CREA <GO>';
+    input.value = '';
+    input.focus();
+  }
+  function closePalette() {
+    document.getElementById('palette').classList.add('hidden');
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openPalette();
+    }
+    if (e.key === 'Escape') closePalette();
+  });
+
+  function goCommand() {
+    const raw = document.getElementById('paletteInput').value.trim().toUpperCase();
+    const cmd = raw.replace(/<GO>$/,'').trim();
+    const target = routes[cmd] || routes[raw] || null;
+    if (!target) {
+      document.getElementById('paletteHint').textContent = 'Unknown command. Try: HOME, ARB, RISK, EXEC, CREA';
+      return;
+    }
+    window.location.href = target;
+  }
+</script>
+
+  </div>
+</body>
+</html>
